@@ -1,6 +1,6 @@
 # Sécurité & vie privée
 
-> État des mécanismes de sécurité de neoFreelance (v0.1.0).
+> État des mécanismes de sécurité du Matching Boilerplate (v0.1.0).
 
 **Dernière mise à jour :** 7 décembre 2026
 
@@ -29,7 +29,7 @@ Points d'attention :
 - Vérification de session dans les routes dashboard/actions de mutation.
 - Pseudos réservés : liste `src/lib/reserved-usernames.ts`, contrôle client + API check-username + API sauvegarde profil (`/api/profile`, `/api/dashboard/profile`).
 - Unicité username vérifiée côté serveur avant upsert profil (conflit 409).
-- `react-markdown` utilisé sans rendu HTML brut (pas de `rehype-raw`).
+- Les descriptions et bios sont affichées en texte simple (aucun rendu HTML ou Markdown).
 - Secrets via variables d'environnement (`.env*` ignorés).
 - `.env.template` sans secret réel.
 
@@ -52,7 +52,7 @@ Points d'attention :
 
 Données stockées :
 - `users` (Auth.js) : e-mail, métadonnées de vérification/session.
-- `profiles` : pseudo, nom, bio, compétences, TJM, site, avatar.
+- `profiles` : pseudo, nom, bio, compétences, tarif journalier, site, avatar.
 - `jobs` : informations d'offre publiées par l'utilisateur.
 
 Bonnes pratiques à prévoir (RGPD) : politique de rétention, suppression de compte/données, export, DPA SMTP/hébergement, minimisation des logs.

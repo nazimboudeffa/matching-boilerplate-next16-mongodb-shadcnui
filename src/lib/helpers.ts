@@ -1,6 +1,7 @@
 import { formatDistanceToNowStrict } from "date-fns";
+import { siteConfig } from "./site-config";
 
-export function formatMoney(amount: number, currency: string = "EUR") {
+export function formatMoney(amount: number, currency: string = siteConfig.currency) {
     if (currency === "USD") {
       return new Intl.NumberFormat("en-US", {
         style: "currency",

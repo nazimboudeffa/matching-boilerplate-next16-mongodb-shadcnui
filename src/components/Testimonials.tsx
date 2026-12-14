@@ -1,20 +1,25 @@
 "use client"
 
+import { siteConfig } from "@/lib/site-config"
+
 const testimonials = [
   {
-    quote: "Finding skilled remote talent was a challenge until I found neoFreelance. The platform is intuitive and helped me connect with the perfect freelancer for my project quickly!",
-    name: "Alex P.",
-    role: "Startup Founder",
+    quote:
+      "Placeholder testimonial. Replace this quote with real feedback from one of your users.",
+    name: "Your first user",
+    role: `Early ${siteConfig.provider.singular}`,
   },
   {
-    quote: "As a freelance designer, neoFreelance has been a game-changer. I've found incredible remote opportunities and built lasting relationships with clients. Highly recommended!",
-    name: "Maria L.",
-    role: "Freelance UX/UI Designer",
+    quote:
+      "Placeholder testimonial. Replace this quote with real feedback from one of your users.",
+    name: "Your second user",
+    role: `Early ${siteConfig.client.singular}`,
   },
   {
-    quote: "The focus on auto-entrepreneurs is what drew me to neoFreelance. It's refreshing to see a platform that understands the specific needs of independent professionals in the remote space.",
-    name: "Jean D.",
-    role: "Remote Software Developer",
+    quote:
+      "Placeholder testimonial. Replace this quote with real feedback from one of your users.",
+    name: "Your third user",
+    role: "Community member",
   },
 ];
 
@@ -24,10 +29,10 @@ export default function Testimonials() {
       <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Loved by Businesses & Freelancers
+            Loved by {siteConfig.client.plural} &amp; {siteConfig.provider.plural}
           </h2>
           <p className="mt-4 text-lg leading-8 text-gray-600">
-            Hear what our users have to say about their experience on neoFreelance.
+            Hear what our users have to say about their experience on {siteConfig.name}.
           </p>
         </div>
         <div className="mx-auto mt-16 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3">

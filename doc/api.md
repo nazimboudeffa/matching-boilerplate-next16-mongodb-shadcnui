@@ -1,6 +1,6 @@
 ﻿# API
 
-> Routes HTTP et Server Actions de neoFreelance.
+> Routes HTTP et Server Actions du Matching Boilerplate.
 
 **Dernière mise à jour :** 7 décembre 2026  
 **Version applicable :** `0.1.0`

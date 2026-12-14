@@ -8,6 +8,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getAvatarSource } from "@/lib/avatars";
+import SiteLogo from "./SiteLogo";
 
 export default function Navbar() {
   const router = useRouter();
@@ -80,11 +81,7 @@ export default function Navbar() {
     return (
       <header className="shadow-sm bg-white">
         <nav className="m-auto flex max-w-5xl items-center justify-between px-3 py-5">
-          <Link href="/">
-          <h1 className="flex items-center text-2xl font-bold">
-            <span className="text-blue-300">neo</span><span className="text-blue-600">Freelance</span>
-          </h1>
-          </Link>
+          <SiteLogo />
           <div className="flex items-center space-x-4">
             <div className="flex space-x-4">
               {renderNavLinks(NavLinks)}
@@ -103,11 +100,7 @@ export default function Navbar() {
   return (
     <header className="shadow-sm bg-white">
       <nav className="m-auto flex max-w-5xl items-center justify-between px-3 py-5">
-        <Link href="/">
-        <h1 className="flex items-center text-2xl font-bold">
-          <span className="text-blue-300">neo</span><span className="text-blue-600">Freelance</span>
-        </h1>
-        </Link>
+        <SiteLogo />
         <div className="flex items-center space-x-4">
           {/* Desktop nav links */}
           <div className="hidden md:flex space-x-4">

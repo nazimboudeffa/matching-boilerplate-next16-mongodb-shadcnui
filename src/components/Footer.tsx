@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   return (
@@ -6,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-5xl space-y-5 px-3 py-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
-              Connecting talents with opportunities
+              {siteConfig.tagline}
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
             <Link href="/about" className="hover:underline">
@@ -23,7 +24,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
         </div>
       </div>
     </footer>

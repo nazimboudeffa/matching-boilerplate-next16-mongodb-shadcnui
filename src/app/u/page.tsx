@@ -12,8 +12,6 @@ export default function ProfilesListPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
     fetch('/api/profiles', { method: 'GET' })
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch profiles');

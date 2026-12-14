@@ -1,4 +1,5 @@
 import mongoose, { Schema, models } from "mongoose";
+import { siteConfig } from "../site-config";
 
 const jobSchema = new Schema(
     {
@@ -37,8 +38,8 @@ const jobSchema = new Schema(
         },
         currency: {
             type: String,
-            enum: ["USD", "EUR", "DZD"],
-            default: "EUR",
+            enum: siteConfig.currencies,
+            default: siteConfig.currency,
         },
         salaryMin: {
             type: Number,

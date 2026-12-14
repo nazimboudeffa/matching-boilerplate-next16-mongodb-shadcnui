@@ -1,6 +1,6 @@
 # Feuille de route
 
-> Priorités et évolutions prévues pour neoFreelance.
+> Priorités et évolutions prévues pour le Matching Boilerplate.
 
 **Dernière mise à jour :** 7 décembre 2026  
 **Version actuelle :** `0.1.0`
@@ -9,7 +9,7 @@ Les horizons sont indicatifs.
 
 ## 1. Vision
 
-Permettre aux freelances et aux clients de se connecter simplement via des offres claires et des profils publics crédibles.
+Permettre aux prestataires et aux clients de se connecter simplement via des offres claires et des profils publics crédibles.
 
 ## 2. Versions
 
@@ -27,7 +27,7 @@ Permettre aux freelances et aux clients de se connecter simplement via des offre
 - [ ] Vérifier la propriété (`userId`) sur update/delete job (action + API).
 - [ ] Whitelist des champs acceptés par `POST /api/job` et `POST /api/dashboard/job`.
 - [ ] Ajouter index uniques : `profiles.username`, `profiles.userId`, `jobs.slug`.
-- [ ] Corriger le nom package (`neofreelance`) et métadonnées.
+- [x] Renommer le package (`matching-boilerplate`) et centraliser la configuration du site.
 - [ ] Ajouter script `typecheck` + CI (lint + tsc + build).
 - [ ] Rate limiting sur endpoints sensibles (auth / check-username).
 

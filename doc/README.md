@@ -1,9 +1,9 @@
-﻿# Documentation neoFreelance
+﻿# Documentation
 
-> Documentation technique et produit de **neoFreelance**, plateforme de mise en relation entre freelances et clients autour d'offres de mission.
+> Documentation technique et produit du **Matching Boilerplate**, base de départ pour des sites de mise en relation.
 
 **Version documentée :** `0.1.0`  
-**Dernière mise à jour :** 7 décembre 2026
+**Dernière mise à jour :** 14 décembre 2026
 
 ## Documents
 
@@ -17,32 +17,34 @@
 | [Feuille de route](./roadmap.md) | Priorités et prochaines versions |
 | [Changelog](../CHANGELOG.md) | Historique des changements |
 
-## neoFreelance en bref
+## Le boilerplate en bref
 
-neoFreelance permet à un **client/recruteur** de publier une offre (mission/freelance/job) et à des **freelances** de consulter les offres et de présenter un profil public (compétences, TJM, bio, liens).
+Le boilerplate fournit une base complète pour un site de matching : des **clients** publient des **offres**, des **prestataires** présentent un profil public (compétences, tarif, bio, liens), et les deux parties entrent en contact directement.
+
+La marque et le vocabulaire sont centralisés dans `src/lib/site-config.ts`.
 
 ### Fiche d'identité
 
 | Élément | Valeur |
 | --- | --- |
-| Nom | neoFreelance |
-| Site | <https://neofreelance.com> |
-| Dépôt | <https://github.com/nazimboudeffa/neofreelance> |
+| Nom | Matching Boilerplate |
+| Site | <https://example.com> |
+| Dépôt | Votre dépôt Git |
 | Version | `0.1.0` |
-| Langue | Français (UI) / Anglais (code) |
+| Langue | Anglais (UI) / Français (documentation) |
 | Licence | GNU AGPL |
 | Stack | Next.js 16, React 19, TypeScript, MongoDB, NextAuth v5 |
 
 ## Structure du dépôt
 
 ```text
-neofreelance/
+matching-boilerplate/
 ├── doc/                  # Documentation
 ├── public/               # Assets statiques
 ├── src/
 │   ├── app/              # Routes/pages/API (App Router)
 │   ├── components/       # Composants UI et métier
-│   └── lib/              # Auth, DB, modèles, validations, helpers
+│   └── lib/              # Auth, DB, modèles, validations, helpers, config
 ├── proxy.ts              # Proxy Auth.js (Next.js 16)
 └── package.json
 ```

@@ -1,13 +1,13 @@
 ﻿# Architecture
 
-> Vue d'ensemble technique de neoFreelance.
+> Vue d'ensemble technique du Matching Boilerplate.
 
 **Dernière mise à jour :** 7 décembre 2026  
 **Version applicable :** `0.1.0`
 
 ## 1. Résumé
 
-neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript**, avec persistance **MongoDB**.
+Le Matching Boilerplate est une application web **Next.js 16** (App Router) en **TypeScript**, avec persistance **MongoDB**.
 
 - Les **pages** (principalement client) consomment des **Route Handlers** (`/api/*`) pour les lectures/écritures.
 - Les **Server Actions** gèrent la création et la modification d'offres (`jobs`).
@@ -27,9 +27,8 @@ neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript
 | Auth | NextAuth / Auth.js | `5.0.0-beta.32`, provider Nodemailer, MongoDB adapter |
 | E-mail | Nodemailer | SMTP via `EMAIL_SERVER` |
 | Validation | Zod + React Hook Form | formulaires côté client ; validation serveur partielle |
-| Markdown | react-markdown | descriptions/bios |
 | Notifications | Sonner | toasts |
-| Analytics | Plausible | script chargé via `next/script` |
+| Analytics | Plausible (optionnel) | script chargé via `next/script` si activé dans `site-config` |
 
 **Prérequis :** Node.js `>= 20.9.0`, MongoDB, serveur SMTP.
 
@@ -38,7 +37,7 @@ neoFreelance est une application web **Next.js 16** (App Router) en **TypeScript
 ```text
 src/
 ├── app/
-│   ├── layout.tsx                 # Layout racine (AuthProvider, Navbar, Footer, Toaster, Plausible)
+│   ├── layout.tsx                 # Layout racine (AuthProvider, Navbar, Footer, Toaster, analytics optionnel)
 │   ├── page.tsx                   # Landing
 │   ├── about/, docs/, tos/, privacy-policy/
 │   ├── auth/                      # sign-in, verify-request
@@ -52,6 +51,7 @@ src/
     ├── auth.ts                    # Config NextAuth
     ├── db.ts                      # MongoClient (adaptateur Auth.js)
     ├── config-db.ts               # connexion Mongoose
+    ├── site-config.ts             # marque, vocabulaire, couleurs, devises
     ├── models/                    # Job.ts, Profile.ts
     ├── types/                     # Types TS
     ├── validations.ts             # Schémas Zod
@@ -90,4 +90,4 @@ proxy.ts                           # export { auth as proxy } (Next.js 16)
 - **Double client Mongo** : MongoClient natif (Auth adapter) + Mongoose (app). Les deux utilisent `MONGODB_URI`.
 - **Validation serveur incomplète** : les Server Actions job n'utilisent pas `createJobSchema` côté serveur (validation surtout client). À renforcer.
 - **Proxy vs middleware** : Next.js 16 utilise `proxy.ts`; le contrôle fin d'autorisation doit rester dans chaque handler/action.
-- **Nommage historique** : le package s'appelle encore `authjs-starter-next15-mongodb` (héritage du starter).
+- **Configuration centralisée** : la marque, le vocabulaire métier et les couleurs sont définis dans `src/lib/site-config.ts`.

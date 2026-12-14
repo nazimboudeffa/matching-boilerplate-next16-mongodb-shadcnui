@@ -4,7 +4,6 @@ import { formatMoney } from "@/lib/helpers";
 import { useEffect, useState } from "react";
 import Profile from "@/lib/types/profile";
 import Image from "next/image";
-import Markdown from "react-markdown";
 import { getAvatarSource } from "@/lib/avatars";
 
 interface JobPageProps {
@@ -20,8 +19,6 @@ export default function JobPage({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-      setLoading(true);
-      setError(null);
       fetch(`/api/profile?username=${encodeURIComponent(username)}`)
       .then((res) => {
         if (!res.ok) throw new Error('Profile not found');
@@ -85,9 +82,7 @@ export default function JobPage({
         <div className="mt-8">
           <h2 className="text-lg font-semibold mb-2 text-slate-700">About</h2>
           <div className="text-base text-slate-800 leading-relaxed whitespace-pre-line">
-            <Markdown>
             {profile?.bio ?? "This user has not provided a bio yet."}
-            </Markdown>
           </div>
         </div>
         {/* Optionally, add more sections: portfolio, experience, etc. */}

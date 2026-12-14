@@ -1,5 +1,3 @@
-export const jobCurrencies = [
-    "USD",
-    "EUR",
-    "DZD",
-  ];
+import { siteConfig } from "./site-config";
+
+export const jobCurrencies = siteConfig.currencies;

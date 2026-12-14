@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { jobTypes } from "./job-types";
 import { jobWorkModes } from "./job-work-modes";
+import { siteConfig } from "./site-config";
 
 const requiredString = z.string().min(1, "Required");
 
@@ -13,7 +14,10 @@ export const createJobSchema = z
     ),
     company: requiredString.max(100),
     description: z.string().min(4, {message: "Description must be at least 10 characters.",}).max(250, {message: "Description can't be longer than 250 characters.",}),
-    currency: z.enum(["USD", "EUR", "DZD"]).default("EUR"),
+    currency: z
+      .string()
+      .refine((value) => siteConfig.currencies.includes(value), "Invalid currency")
+      .default(siteConfig.currency),
     salaryMin: z.preprocess(
       (val) => val === '' || val === undefined || val === null ? undefined : Number(val),
       z.number().int().min(0, "Min rate must be at least 0").max(999999999, "Number can't be longer than 9 digits")

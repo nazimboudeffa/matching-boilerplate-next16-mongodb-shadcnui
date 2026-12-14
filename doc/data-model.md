@@ -1,13 +1,13 @@
 # Modèle de données
 
-> Collections MongoDB et schémas Mongoose de neoFreelance.
+> Collections MongoDB et schémas Mongoose du Matching Boilerplate.
 
 **Dernière mise à jour :** 7 décembre 2026  
 **Version applicable :** `0.1.0`
 
 ## 1. Vue d'ensemble
 
-Base MongoDB configurée par `MONGODB_URI` (défaut local : `mongodb://localhost:27017/neofreelance`).
+Base MongoDB configurée par `MONGODB_URI` (défaut local : `mongodb://localhost:27017/matching_boilerplate`).
 
 | Collection | Origine | Rôle |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Base MongoDB configurée par `MONGODB_URI` (défaut local : `mongodb://localhost
 | `accounts` | Auth.js adapter | Comptes fournisseur |
 | `sessions` | Auth.js adapter | Sessions |
 | `verification_tokens` | Auth.js adapter | Tokens de lien magique |
-| `profiles` | Mongoose `Profile` | Profil public freelance/utilisateur |
+| `profiles` | Mongoose `Profile` | Profil public prestataire/utilisateur |
 | `jobs` | Mongoose `Job` | Offres publiées |
 
 ## 2. `users` (Auth.js)
@@ -35,8 +35,8 @@ La session expose `session.user.id` (voir callback dans `src/lib/auth.ts`).
 | `username` | string | oui | Pseudo public (`/u/[username]`) |
 | `name` | string | oui | Nom affiché |
 | `website` | string | non | Site/lien |
-| `bio` | string | oui | Bio (Markdown côté UI) |
-| `salary` | number | oui | TJM / taux (nombre) |
+| `bio` | string | oui | Bio (texte simple côté UI) |
+| `salary` | number | oui | Tarif journalier / taux (nombre) |
 | `skills` | string[] | oui | Compétences (max 3 côté validation formulaire) |
 | `image` | string | non | Nom de fichier avatar |
 | `createdAt`/`updatedAt` | Date | auto | timestamps |
@@ -57,12 +57,12 @@ Notes :
 | `slug` | string | oui | — | Slug unique lisible (titre + nanoid) |
 | `skills` | string[] | oui | — | Compétences |
 | `type` | string | oui | — | Full-time / Part-time / Contract / Temporary / Internship / Volunteer / Donation |
-| `company` | string | oui | — | Entreprise/client |
+| `company` | string | oui | — | Client / organisation |
 | `location` | string | oui | — | Lieu |
 | `currency` | enum | non | `EUR` | `USD` / `EUR` / `DZD` |
 | `salaryMin` | number | oui | — | Min |
 | `salaryMax` | number | oui | — | Max |
-| `description` | string | oui | — | Description (Markdown) |
+| `description` | string | oui | — | Description (texte simple) |
 | `urlToApply` | string | oui (schéma) | — | Lien de candidature/contact |
 | `percentage` | number | non | `0` | % (0-100) |
 | `status` | enum | non | `draft` | `open` / `closed` / `draft` |

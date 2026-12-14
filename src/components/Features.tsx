@@ -1,6 +1,7 @@
 "use client"
 import Link from 'next/link'
 import { buttonVariants } from "@/components/ui/button"
+import { siteConfig } from "@/lib/site-config"
 
 export default function Features() {
     return (
@@ -19,10 +20,10 @@ export default function Features() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5" />
                 </svg>
 
-                <h2 className="mt-4 text-xl font-bold">Post your job</h2>
+                <h2 className="mt-4 text-xl font-bold">Publish your {siteConfig.offer.singular}</h2>
 
                 <p className="mt-1 text-sm">
-                Easily post detailed job listings to attract qualified remote candidates. Specify your project needs, budget, and required skills.
+                Easily publish detailed {siteConfig.offer.plural} to attract qualified {siteConfig.provider.plural}. Specify your project needs, budget, and required skills.
                 </p>
             </div>
 
@@ -33,10 +34,10 @@ export default function Features() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 0 1-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 0 0-1.302 4.665c0 1.194.232 2.333.654 3.375Z" />
                 </svg>
 
-                <h2 className="mt-4 text-xl font-bold">Search for freelances</h2>
+                <h2 className="mt-4 text-xl font-bold">Search for {siteConfig.provider.plural}</h2>
 
                 <p className="mt-1 text-sm">
-                Browse profiles of experienced freelancers. Filter by skills, experience, and location to find the perfect match for your projects.
+                Browse profiles of experienced {siteConfig.provider.plural}. Filter by skills, experience, and location to find the perfect match for your projects.
                 </p>
             </div>
 
@@ -50,7 +51,7 @@ export default function Features() {
                 <h2 className="mt-4 text-xl font-bold">Grow Your Network</h2>
 
                 <p className="mt-1 text-sm">
-                Connect with other freelancers and businesses. Collaborate on projects and expand your professional network within our vibrant remote work community.
+                Connect with other {siteConfig.provider.plural} and {siteConfig.client.plural}. Collaborate on projects and expand your professional network within our vibrant community.
                 </p>
             </div>
 

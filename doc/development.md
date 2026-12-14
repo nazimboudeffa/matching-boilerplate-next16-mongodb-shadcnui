@@ -1,8 +1,8 @@
 ﻿# Développement
 
-> Installer, lancer et modifier neoFreelance.
+> Installer, lancer et modifier le Matching Boilerplate.
 
-**Dernière mise à jour :** 7 décembre 2026
+**Dernière mise à jour :** 14 décembre 2026
 
 ## 1. Prérequis
 
@@ -14,15 +14,15 @@
 ## 2. Installation
 
 ```bash
-git clone https://github.com/nazimboudeffa/neofreelance.git
-cd neofreelance
+git clone <your-repository-url>
+cd matching-boilerplate
 npm install
 ```
 
 Créer `.env.local` :
 
 ```env
-MONGODB_URI=mongodb://localhost:27017/neofreelance
+MONGODB_URI=mongodb://localhost:27017/matching_boilerplate
 NEXTAUTH_URL=http://localhost:3000
 AUTH_SECRET=super_secret
 EMAIL_SERVER=smtp://<username>:<password>@<smtp-host>:<port>
@@ -56,14 +56,20 @@ npm run build
 
 ## 4. Conventions
 
-- Code/routes/champs en anglais ; UI et docs en français.
+- Code/routes/champs en anglais ; documentation en français.
 - TypeScript strict, alias `@/*` -> `src/*`.
 - Composants serveur par défaut ; `"use client"` seulement si nécessaire.
+- La marque et le vocabulaire vivent dans `src/lib/site-config.ts`.
 - Validation formulaires via Zod (`src/lib/validations.ts`).
 - Appeler `connectDB()` avant les requêtes Mongoose.
 - Ne pas exposer de secrets ; utiliser `.env.local`.
 
 ## 5. Ajout / modification courants
+
+### Personnaliser le site
+1. Modifier `src/lib/site-config.ts` (nom, domaine, couleurs, vocabulaire, devises).
+2. Remplacer les textes d'exemple dans `src/app/about`, `src/app/docs`, `src/components/Hero.tsx` et `src/components/Testimonials.tsx`.
+3. Remplacer les pages légales par vos propres mentions.
 
 ### Ajouter un champ à une offre
 1. `src/lib/models/Job.ts` (schéma Mongoose)

@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import { Suspense } from "react";
 
 import { Toaster } from "@/components/ui/sonner"
+import { siteConfig } from "@/lib/site-config";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -24,22 +25,23 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "neoFreelance",
-  description: "neoFreelance, a platform connecting talented freelancers with business providers. Post jobs, find freelance, and collaborate on projetcs.",
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.name,
+  description: siteConfig.description,
   openGraph: {
-    title: "neoFreelance",
-    description: "Connecting talents with opportunities.",
-    url: "https://neofreelance.com",
-    siteName: "neoFreelance",
+    title: siteConfig.name,
+    description: siteConfig.tagline,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     images: [
       {
-        url: "/jannis-brandt-4mHaSX8zvJI-unsplash.jpg",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "neoFreelance",
+        alt: siteConfig.name,
       },
     ],
-    locale: "fr_FR",
+    locale: siteConfig.locale,
     type: "website",
   },
 };
@@ -50,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={siteConfig.language}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -72,11 +74,13 @@ export default function RootLayout({
             },
           }}
         />
-        <Script
-          defer
-          data-domain="neofreelance.com"
-          src="https://plausible.codewithadu.de/js/script.js"
-        />
+        {siteConfig.analytics.enabled && (
+          <Script
+            defer
+            data-domain={siteConfig.analytics.domain}
+            src={siteConfig.analytics.scriptSrc}
+          />
+        )}
       </body>
     </html>
   );
